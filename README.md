@@ -163,7 +163,7 @@ A call that the classifier judged unsafe, a call that you rejected and a tool th
 
 `glyph-tide` draws on Claude Desktop and on the mobile app. A terminal shows no backdrop. Load it with `claude --plugin-dir mods/glyph-tide`.
 
-The backdrop is a field of random letters and digits in a monospaced face, which does not show. Ripples start at random points and spread out like rings on water: a few soft rings, the outer one brightest, fast at first, then slow, then gone. A glyph shows only while a wave crosses it. Each wave starts at a new place each time. Each session gets a new field and new waves. The backdrop has no ground of its own: the window's colour shows through, and the glyphs have one grey-blue ink that reads in the light mode and in the dark mode. The desktop panels over the backdrop use a thinner glass than the default, so the waves show through them.
+The backdrop is a field of random letters and digits in a monospaced face, which does not show. Ripples start at random points and spread out like rings on water: a few soft rings, the outer one brightest, fast at first, then slow, then gone. A glyph shows only while a wave crosses it. Each wave starts at a new place each time. Each session gets a new field and new waves. The backdrop has no ground of its own: the window's colour shows through, and the glyphs have one grey-blue ink that reads in the light mode and in the dark mode. The desktop panels over the backdrop use a thinner glass than the default, so the waves show through them. The waves move only while Claude works. While the session is idle or waits for you, the whole field shows faintly and stays still, so the backdrop uses almost no power.
 
 | Option | Default | Result |
 | --- | --- | --- |

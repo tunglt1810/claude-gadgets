@@ -165,7 +165,7 @@ Mod không hỏi với ba trường hợp: call mà classifier đánh giá là k
 
 `glyph-tide` vẽ trên Claude Desktop và trên app mobile. Terminal không hiện nền. Nạp mod bằng `claude --plugin-dir mods/glyph-tide`.
 
-Nền là một lưới chữ cái và chữ số ngẫu nhiên, dùng font monospace. Lưới này không hiện ra. Các gợn sóng bắt đầu tại các điểm ngẫu nhiên rồi lan ra như vòng sóng trên mặt nước. Mỗi gợn có vài vòng mép mờ, vòng ngoài sáng nhất. Gợn lan nhanh lúc đầu, rồi chậm lại và tan đi. Một ký tự chỉ hiện khi có sóng đi qua. Mỗi lần nảy, sóng bắt đầu ở một chỗ mới. Mỗi session có một lưới mới và các làn sóng mới. Nền không có màu nền riêng: màu của cửa sổ hiện qua. Các ký tự có một màu xám xanh, đọc được ở chế độ sáng và ở chế độ tối. Các panel của desktop phía trên nền dùng lớp kính mỏng hơn mặc định, nên sóng hiện qua được.
+Nền là một lưới chữ cái và chữ số ngẫu nhiên, dùng font monospace. Lưới này không hiện ra. Các gợn sóng bắt đầu tại các điểm ngẫu nhiên rồi lan ra như vòng sóng trên mặt nước. Mỗi gợn có vài vòng mép mờ, vòng ngoài sáng nhất. Gợn lan nhanh lúc đầu, rồi chậm lại và tan đi. Một ký tự chỉ hiện khi có sóng đi qua. Mỗi lần nảy, sóng bắt đầu ở một chỗ mới. Mỗi session có một lưới mới và các làn sóng mới. Nền không có màu nền riêng: màu của cửa sổ hiện qua. Các ký tự có một màu xám xanh, đọc được ở chế độ sáng và ở chế độ tối. Các panel của desktop phía trên nền dùng lớp kính mỏng hơn mặc định, nên sóng hiện qua được. Sóng chỉ chạy khi Claude đang làm việc. Khi session rảnh hoặc chờ bạn, cả lưới hiện mờ và đứng yên, nên nền gần như không tốn điện.
 
 | Tuỳ chọn | Mặc định | Kết quả |
 | --- | --- | --- |

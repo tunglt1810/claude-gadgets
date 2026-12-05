@@ -8,6 +8,7 @@ const BACKDROP = { scene: 'glyph-tide', plugin: 'glyph-tide', glass: { blur: 16,
 function engine(on: On, rows: unknown[] = []) {
   const calls: string[] = []
   const sets: unknown[] = []
+  const invalidated: unknown[] = []
   on('session.start', (_$, e) => ({ cwd: e.cwd }))
   on('session.messages', () => ({ value: rows }) as never)
   on('theme.set', (_$, e) => {
@@ -20,11 +21,20 @@ function engine(on: On, rows: unknown[] = []) {
     return { value: { isDrawn: false, reason: 'cleared' } }
   })
   on('prompt.submit', (_$, e) => ({ text: e.text }))
-  return { calls, sets }
+  on('session.state', (_$, e) => ({ status: e.status }))
+  on('ui.invalidate', (_$, e) => {
+    invalidated.push(e)
+    return { value: undefined } as never
+  })
+  return { calls, sets, invalidated }
 }
 
 async function start($: Engine): Promise<void> {
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+}
+
+async function busy($: Engine): Promise<void> {
+  await $.session.state({ status: 'busy' })
 }
 
 async function backdropSvg($: Engine, surface: 'desktop' | 'mobile', props: object = BACKDROP) {
@@ -49,6 +59,7 @@ test('the session starts with the glyph backdrop behind a thin glass', async ($,
 test('the backdrop draws the scene on desktop and mobile', async ($, on) => {
   engine(on)
   await start($)
+  await busy($)
   for (const surface of ['desktop', 'mobile'] as const) {
     const svg = await backdropSvg($, surface)
     expect(String(svg?.props.source)).toContain('xMidYMid slice')
@@ -110,6 +121,7 @@ const meanDuration = (svg: string) => {
 test('waves per minute is 20 by default', async ($, on) => {
   engine(on)
   await start($)
+  await busy($)
   const mean = meanDuration(String((await backdropSvg($, 'desktop'))?.props.source))
   expect(Math.abs(mean - 18) / 18).toBeLessThan(0.2)
 })
@@ -120,7 +132,29 @@ test(
   async ($, on) => {
     engine(on)
     await start($)
+    await busy($)
     const mean = meanDuration(String((await backdropSvg($, 'desktop'))?.props.source))
     expect(Math.abs(mean - 9) / 9).toBeLessThan(0.2)
   },
 )
+
+test('the waves stand still while the session is idle or waits on the person', async ($, on) => {
+  engine(on)
+  await start($)
+  const idle = await backdropSvg($, 'desktop')
+  expect(String(idle?.props.source)).not.toContain('@keyframes')
+  // A still scene is drawn as an image: the desktop runs no animation for it.
+  expect(idle?.props.isInteractive).toBeFalsy()
+  await busy($)
+  await $.session.state({ status: 'waiting', waitingFor: 'permission prompt' })
+  const waiting = await backdropSvg($, 'desktop')
+  expect(String(waiting?.props.source)).not.toContain('@keyframes')
+})
+
+test('the waves move while Claude works', async ($, on) => {
+  const { invalidated } = engine(on)
+  await start($)
+  await busy($)
+  expect(String((await backdropSvg($, 'desktop'))?.props.source)).toContain('@keyframes')
+  expect(invalidated.length).toBe(1)
+})
