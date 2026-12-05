@@ -7,6 +7,14 @@ and each mod follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## glyph-tide
 
+### [0.3.0] - 2026-12-05
+
+Tested on Claude Code 2.1.337.
+
+#### Changed
+
+- The waves move only while Claude works; an idle session shows a still field, which saves battery on Claude Desktop.
+
 ### [0.2.1] - 2026-11-16
 
 Tested on Claude Code 2.1.325.

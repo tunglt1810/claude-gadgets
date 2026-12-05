@@ -9,12 +9,16 @@ const GLASS = { opacity: 0.35, blur: 8 }
 const seed = Math.floor(Math.random() * 2 ** 32)
 // Only a backdrop this mod set is cleared: `theme.clear` clears any plugin's theme.
 let isShown = false
+// A desktop runs a moving scene on every frame under the glass blur, which drains the battery:
+// the waves move only while Claude works.
+let isBusy = false
 
 export const register: Register = (on, options) => {
   const motion = options.motion !== false
   const hideAfterPrompt = options.hideAfterPrompt === true
   const wavesPerMinute = typeof options.wavesPerMinute === 'number' ? options.wavesPerMinute : 20
-  const svg = sceneSvg({ seed, motion, wavesPerMinute })
+  const moving = sceneSvg({ seed, motion, wavesPerMinute })
+  const still = sceneSvg({ seed, motion: false, wavesPerMinute })
 
   on('session.start', async ($, e, next) => {
     const res = await next(e)
@@ -32,11 +36,20 @@ export const register: Register = (on, options) => {
     return next(e)
   })
 
+  on('session.state', ($, e, next) => {
+    const wasBusy = isBusy
+    isBusy = e.status === 'busy'
+    if (motion && isBusy !== wasBusy) $.ui.invalidate('ui.render')
+    return next(e)
+  })
+
   on('ui.render', { component: 'Backdrop' }, ($, e, next) => {
     if (e.props.plugin !== SCENE || e.props.scene !== SCENE) return next(e)
     if (e.surface !== 'desktop' && e.surface !== 'mobile') return next(e)
     const { Svg } = $.ui.resolve(e)
+    const alt = 'Code glyphs crossed by slow waves of light'
     // A desktop draws an Svg without isInteractive as an image, and its animation does not run.
-    return <Svg source={svg} alt="Code glyphs crossed by slow waves of light" isInteractive />
+    if (motion && isBusy) return <Svg source={moving} alt={alt} isInteractive />
+    return <Svg source={still} alt={alt} />
   })
 }
