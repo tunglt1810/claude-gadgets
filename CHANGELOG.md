@@ -7,9 +7,9 @@ and each mod follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## glyph-tide
 
-### [0.3.0] - 2026-12-05
+### [0.3.0] - 2026-12-08
 
-Tested on Claude Code 2.1.337.
+Tested on Claude Code 2.1.339.
 
 #### Changed
 
