@@ -49,7 +49,7 @@ export const register: Register = (on, options) => {
     const { Svg } = $.ui.resolve(e)
     const alt = 'Code glyphs crossed by slow waves of light'
     // A desktop draws an Svg without isInteractive as an image, and its animation does not run.
-    if (motion && isBusy) return <Svg source={moving} alt={alt} isInteractive />
-    return <Svg source={still} alt={alt} />
+    // It keeps the mode of the first drawing, so the still scene is interactive too.
+    return <Svg source={motion && isBusy ? moving : still} alt={alt} isInteractive />
   })
 }

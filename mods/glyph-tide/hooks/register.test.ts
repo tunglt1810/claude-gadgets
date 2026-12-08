@@ -143,8 +143,8 @@ test('the waves stand still while the session is idle or waits on the person', a
   await start($)
   const idle = await backdropSvg($, 'desktop')
   expect(String(idle?.props.source)).not.toContain('@keyframes')
-  // A still scene is drawn as an image: the desktop runs no animation for it.
-  expect(idle?.props.isInteractive).toBeFalsy()
+  // A desktop keeps the mode of its first drawing: a still scene drawn as an image never moves later.
+  expect(idle?.props.isInteractive).toBe(true)
   await busy($)
   await $.session.state({ status: 'waiting', waitingFor: 'permission prompt' })
   const waiting = await backdropSvg($, 'desktop')
